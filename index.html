@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Менеджер задач</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    
+    <header class="top-panel">
+      <h1 class="top-panel__title">Мои дела</h1>
+
+      <form id="task-form" class="task-form" autocomplete="off">
+        <input
+          id="task-input"
+          class="task-form__input"
+          type="text"
+          placeholder="Что нужно сделать?"
+          maxlength="200"
+        >
+        <button type="submit" class="btn btn--primary">Добавить</button>
+      </form>
+
+      <input
+        id="search-input"
+        class="search"
+        type="search"
+        placeholder="Поиск по названию…"
+      >
+
+      <nav class="filters" id="filters">
+        <button class="btn btn--filter is-active" data-filter="all">Все</button>
+        <button class="btn btn--filter" data-filter="active">Активные</button>
+        <button class="btn btn--filter" data-filter="done">Завершенные</button>
+      </nav>
+    </header>
+    
+    <main class="bottom-panel">
+      <ul id="task-list" class="tasks" aria-live="polite"></ul>
+
+      <p id="empty-message" class="tasks__empty" hidden>Задач пока нет — самое время добавить первую 🙂</p>
+    </main>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
